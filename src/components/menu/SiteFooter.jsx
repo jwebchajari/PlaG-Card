@@ -1,12 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { Clock, MapPin } from "lucide-react";
+import { Clock, MapPin, Store } from "lucide-react";
 import { WhatsappIcon, InstagramIcon, FacebookIcon } from "@/components/BrandIcons";
 import InstallApp from "./InstallApp";
 import { SITE_NAME, SITE_CITY, instagramUrl, facebookUrl, mapsUrl, waNumber } from "@/lib/site";
 import logo from "../../../public/brand/logo-96.png";
 import styles from "./menu.module.css";
+
+// Who built the site. Not the shop's data, so it does not come from the dashboard.
+const AUTHOR = { instagram: "juanmatoniolo", whatsapp: "3412275598" };
 
 export default function SiteFooter({ datos, onHours }) {
 	const ig = instagramUrl(datos.redes?.instagram);
@@ -66,10 +69,27 @@ export default function SiteFooter({ datos, onHours }) {
 							</a>
 						</li>
 					)}
+					<li>
+						<a href="/login" rel="nofollow">
+							<Store size={18} aria-hidden="true" />
+							Panel del local
+						</a>
+					</li>
 				</ul>
 
 				<p className={styles.copy}>
 					© {new Date().getFullYear()} {SITE_NAME}
+				</p>
+
+				<p className={styles.credit}>
+					Creado por{" "}
+					<a href={instagramUrl(AUTHOR.instagram)} target="_blank" rel="noopener noreferrer">
+						JuanmaToniolo (@{AUTHOR.instagram})
+					</a>
+					<span aria-hidden="true"> · </span>
+					<a href={`https://wa.me/${waNumber(AUTHOR.whatsapp)}`} target="_blank" rel="noopener noreferrer">
+						Consultas: {AUTHOR.whatsapp}
+					</a>
 				</p>
 			</div>
 		</footer>

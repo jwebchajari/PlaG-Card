@@ -248,16 +248,11 @@
 	padding: 6px 16px;
 	list-style: none;
 	overflow-x: auto;
-	scroll-snap-type: x proximity;
 	scrollbar-width: none;
 }
 
 .catList::-webkit-scrollbar {
 	display: none;
-}
-
-.catList li {
-	scroll-snap-align: start;
 }
 
 .catChip {
@@ -272,7 +267,6 @@
 	font-weight: 600;
 	white-space: nowrap;
 	text-decoration: none;
-	transition: background 200ms, color 200ms;
 }
 
 .catChipActive {
@@ -975,6 +969,23 @@
 .copy {
 	color: var(--ink-on-dark-muted);
 	font-size: 0.8125rem;
+}
+
+.credit {
+	grid-column: 1 / -1;
+	color: var(--ink-on-dark-muted);
+	font-size: 0.75rem;
+}
+
+.credit a {
+	display: inline-block;
+	padding: 6px 2px;
+	text-decoration: none;
+}
+
+.credit a:hover {
+	color: var(--ink-on-dark);
+	text-decoration: underline;
 }
 
 /* ---------------- Larger screens ---------------- */

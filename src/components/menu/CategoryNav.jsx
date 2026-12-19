@@ -24,10 +24,15 @@ export default function CategoryNav({ sections }) {
 		return () => obs.disconnect();
 	}, [sections]);
 
-	// Keep the active chip visible inside the horizontal list.
+	// Keep the active chip visible. Only the list moves, and without animation:
+	// scrollIntoView also touches the page and cuts the visitor's own scroll.
 	useEffect(() => {
-		const chip = listRef.current?.querySelector(`[data-id="${active}"]`);
-		chip?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+		const list = listRef.current;
+		const chip = list?.querySelector(`[data-id="${active}"]`);
+		if (!chip) return;
+		const l = list.getBoundingClientRect();
+		const c = chip.getBoundingClientRect();
+		list.scrollLeft += c.left + c.width / 2 - (l.left + l.width / 2);
 	}, [active]);
 
 	function go(e, id) {
@@ -36,9 +41,9 @@ export default function CategoryNav({ sections }) {
 		if (!el) return;
 		setActive(id);
 		lock.current = true;
-		el.scrollIntoView({ behavior: "smooth", block: "start" });
+		el.scrollIntoView({ behavior: "instant", block: "start" });
 		history.replaceState(null, "", `#${id}`);
-		setTimeout(() => (lock.current = false), 700);
+		setTimeout(() => (lock.current = false), 100);
 	}
 
 	if (sections.length < 2) return null;
